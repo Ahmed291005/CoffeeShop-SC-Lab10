@@ -9,7 +9,7 @@ public class PaymentProcessor : IPaymentProcessor
 {
     public void ProcessPayment(double amount)
     {
-        Console.WriteLine("Processing payment of " + amount);
+        Console.WriteLine("Total paid: Rs." + amount);
     }
 }
 
@@ -45,9 +45,13 @@ public class CoffeeShop
 
     public void ProcessOrder(string customerName, bool wantsCoffee, bool wantsSandwich)
     {
-        double total = CalculateTotal(wantsCoffee, wantsSandwich);
-        Console.WriteLine("Order processed for " + customerName);
-        Console.WriteLine("Total amount to pay: " + total);
+        int items = (wantsCoffee ? 1 : 0) + (wantsSandwich ? 1 : 0);
+        double subtotal = CalculateTotal(wantsCoffee, wantsSandwich);
+        double discount = subtotal > 800 ? subtotal * 0.10 : 0;   // v1.1: 10% above Rs. 800
+        double total = subtotal - discount;
+        Console.WriteLine($"Order for {customerName} | Items: {items} | Subtotal: Rs.{subtotal}");
+        if (discount > 0)
+            Console.WriteLine($"Loyalty discount (10%): -Rs.{discount}");
         _paymentProcessor.ProcessPayment(total);
     }
 }
